@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#000000">
+  <title>RAYE</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="stage">
+    <section class="language-screen" id="language-screen" aria-label="Language selection">
+      <h1 id="language-title">SELECT LANGUAGE</h1>
+      <div class="language-options">
+        <button class="language-button" type="button" data-language="ko" lang="ko">한국어</button>
+        <button class="language-button" type="button" data-language="en">ENGLISH</button>
+      </div>
+    </section>
+
+    <section class="narrative-screen" id="narrative-screen" hidden aria-live="polite">
+      <div class="passage-wrap" id="passage-wrap">
+        <p class="passage" id="passage"></p>
+      </div>
+      <div class="controls" id="controls">
+        <button class="next-button" id="next-button" type="button" disabled>NEXT</button>
+      </div>
+    </section>
+
+    <section class="ending-screen" id="ending-screen" hidden aria-live="polite">
+      <div class="ending-copy" id="signoff-copy">
+        <p class="ending-line" id="signoff-text"></p>
+      </div>
+      <div class="ending-copy clue-copy" id="clue-copy" hidden>
+        <p class="ending-line" id="clue-text"></p>
+      </div>
+      <div class="share-area" id="share-area" hidden>
+        <p class="share-description" id="share-description">Can you find the hidden clue? Help me solve the riddle.</p>
+        <button class="next-button share-button" id="share-button" type="button">Share</button>
+        <p class="share-status" id="share-status" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <audio id="background-music" src="assets/audio/background-music.mp3" preload="auto" loop></audio>
+  </main>
+</body>
+</html>
